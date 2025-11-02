@@ -1,0 +1,112 @@
+body {background: linear-gradient(135deg, #f9c5d1, #fbc2eb); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    color: #e00d85;
+}
+
+.container {
+    z-index: 10;
+    position: relative;
+    padding: 50px;
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+    background: rgba(252, 193, 218, 0.6);
+    border: 2px solid hotpink;
+    border-radius: 40px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 10px;
+    border: 2px solid rgb(240, 17, 173);
+    border-radius: 5px;
+    background: rgb(207, 123, 150);
+    color: rgb(63, 15, 39);
+    font-size: 16px;
+    width: 80%;
+}
+
+button {
+    background: hotpink;
+    color: black;
+    font-weight: bold;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.flying-pad {
+    position: absolute;
+    top: 10%;
+    left: -100px;
+    width: 80px;
+    animation: fly 10s linear infinite;
+}
+
+.falling-tampon {
+    position: absolute;
+    top: -100px;
+    left: 70%;
+    width: 80px;
+    animation: fall 6s linear infinite;
+}
+
+
+
+@keyframes fly {
+    0% { left: -100px; transform: rotate(0deg); }
+    100% { left: 110%; transform: rotate(360deg); }
+}
+
+@keyframes fall {
+    0% { top: -100px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 120%; opacity: 0; }
+}
+
+
+
+.advice {
+    margin-top: 20px;
+    font-size: 18px;
+    color: lightyellow;
+    text-align: center;
+}
+
+
+.flying-pads {
+  position: absolute;
+  top: 50%;
+  left: -200px;
+  width: 80px;
+  animation: flyAcross 10s linear infinite;
+}
+
+@keyframes flyAcross {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    top: 40%;
+  }
+  50% {
+    top: 30%;
+    transform: translateX(50vw) rotate(180deg);
+  }
+  100% {
+    transform: translateX(100vw) rotate(360deg);
+    top: 50%;
+  }
+}
+
+
+.flying-panty {
+    position: absolute;
+    top: 30%;
+    left: -100px;
+    width: 190px;
+    animation: fly 35s linear infinite;
+}
