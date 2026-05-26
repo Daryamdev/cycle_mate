@@ -2,43 +2,48 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>PMS Assassin 🩸</title>
+    <title>Cycle Mate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 </head>
 <body>
+         <div style="text-align: right; padding: 10px;">
+    <a href="/logout" style="text-decoration: none; color: #9B3142; font-weight: bold; border: 1px solid #9B3142; padding: 8px 16px; border-radius: 8px; font-size: 14px;">
+        Logout
+    </a>
+</div>
     <div class="background">
-        <img src="/static/pad.png" class="flying-pad">
-        <img src="/static/dro.png" class="falling-tampon">
-        <img src="/static/pad.png" class="flying-pads">
-         <img src="/static/under.png" class="flying-panty">
+        <img src="/static/pn.png" class="flying-flow">
+        <img src="/static/pn.png" class="flying-flo">
+         
     </div>
 
     <div class="container">
-        <h1>PMS Assassin</h1>
-       <form action="/" method="get">
-  <label for="last_date">Last period date:</label>
-  <input type="date" id="last_date" name="last_date" required>
+        <h1>Cycle Mate💕</h1>
+      <form method="post" action="/add_cycle/" >
+  <label for="last_date_str">Last period date:</label>
+  <input type="text"  name="last_date_str" id="last_date" required>
 
   <label for="cycle_length">Cycle length (days):</label>
   <input type="number" id="cycle_length" name="cycle_length" value="28" min="15" max="60" required>
-            <button type="submit">💀 KILL ME NOW 💀</button>
+            <button type="submit">Calculate</button>
         </form>
-       
-
         {% if result.next_period %}
             <div class="result">
                 <p>🩸 Next period: {{ result.next_period }}</p>
                 <p>🥚 Ovulation: {{ result.ovulation }}</p>
                 <p>❤️❤️ Fertile days: {{ result.fertile_start }} – {{ result.fertile_end }}</p>
+                <p>📆Last Period: {{ result.last_period }}</p>
             </div>
         {% elif result.error %}
             <div class="error">Error: {{ result.error }}</div>
         {% endif %}
 
     </div>
+
      {% if advice %}
     <div class="advice">
         💬 <em>{{ advice }}</em>
@@ -50,6 +55,7 @@
         allowInput: true
     });
 </script>
+
 
 
 </body>
