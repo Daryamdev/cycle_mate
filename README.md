@@ -35,9 +35,9 @@ git clone [https://github.com/Daryamdev/cycle_mate.git](https://github.com/Darya
 cd cycle_mate
 ```
 2. Setup and Run
-Open a terminal in the root folder and run
+
 ```bash
-# Create an enviroment
+# Create an enviroment(root folder)
 python -m venv venv 
 
 # Activate 
