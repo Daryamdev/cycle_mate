@@ -1,64 +1,104 @@
-body {background: linear-gradient(135deg, #556B2F, #BFA46F); 
+body {
+    background: linear-gradient(135deg, #556B2F, #BFA46F); 
     background-repeat: no-repeat;
     background-size: cover;
     min-height: 100vh;
     font-family: 'Poppins', sans-serif;
     color: #d8dbd5;
+    margin: 0;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    overflow-x: hidden; 
 }
 
 .container {
-    z-index: 1;
+   
+    z-index: 10; 
     position: relative;
-    padding: 50px;
-    max-width: 600px; 
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 400px; 
     margin: auto;
     text-align: center;
     background: #9B3142;
     border: 2px solid #9B3142;
     border-radius: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); /* Тень для объема */
+    box-sizing: border-box;
+}
+
+.container h1 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+form label {
+    align-self: flex-start;
+    margin-left: 10%;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #f4e7dc;
 }
 
 input, button {
-    padding: 10px;
-    margin: 10px;
+    padding: 12px;
+    margin-bottom: 18px; 
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
     border: 2px solid rgb(83, 114, 60);
-    border-radius: 5px;
+    border-radius: 12px; 
     background: #f4e7dc;
     color: rgb(63, 15, 39);
     font-size: 16px;
     width: 80%;
+    box-sizing: border-box;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+
+input:focus {
+    border-color: #f4e7dc;
+    box-shadow: 0 0 0 3px rgba(244, 231, 220, 0.3);
 }
 
 button {
-    background:#f4e7dc;
+    background: #f4e7dc;
     color: black;
     font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+    margin-bottom: 0;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+button:hover {
+    background: #e4d5ca;
+}
+
+button:active {
+    transform: scale(0.98); 
 }
 
 .result {
     margin-top: 20px;
     font-size: 18px;
 }
-
-.flying-flow{
-    position: absolute;
-    z-index: 2;
-    top: 10%;
-    left: -100px;
-    width: 80px;
-    animation: fly 10s linear infinite;
-    
-}
-
-
-
-@keyframes fly {
-    0% { left: -100px; transform: rotate(0deg); }
-    100% { left: 110%; transform: rotate(360deg); }
-}
-
-
-
 
 .advice {
     margin-top: 20px;
@@ -68,13 +108,29 @@ button {
 }
 
 
+.flying-flow {
+    position: fixed;
+    z-index: 2; 
+    top: 10%;
+    left: -100px;
+    width: 70px;
+    pointer-events: none; 
+    animation: fly 12s linear infinite;
+}
+
+@keyframes fly {
+    0% { left: -100px; transform: rotate(0deg); }
+    100% { left: 110%; transform: rotate(360deg); }
+}
+
 .flying-flo {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: -200px;
-  width: 80px;
-  animation: flyAcross 10s linear infinite;
+    position: fixed;
+    z-index: 2;
+    top: 50%;
+    left: -200px;
+    width: 70px;
+    pointer-events: none;
+    animation: flyAcross 12s linear infinite;
 }
 
 @keyframes flyAcross {
@@ -87,9 +143,55 @@ button {
     transform: translateX(50vw) rotate(180deg);
   }
   100% {
-    transform: translateX(100vw) rotate(360deg);
+    transform: translateX(105vw) rotate(360deg);
     top: 50%;
   }
 }
 
 
+.container p {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #d8dbd5;
+}
+
+.container p a {
+    color: lightyellow;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container p a:hover {
+    text-decoration: underline;
+}
+
+
+
+
+
+
+.top-logout {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    text-decoration: none;
+    
+    
+    color: #f4e7dc; 
+    border: 2px solid #f4e7dc;
+    
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+
+.top-logout:hover {
+    background: rgba(244, 231, 220, 0.2);
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-1px);
+}

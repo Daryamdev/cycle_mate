@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <title>Cycle Mate</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 </head>
 <body>
     <div class="background">
         <img src="/static/pn.png" class="flying-flow">
         <img src="/static/pn.png" class="flying-flo">
-         
     </div>
     
     <div class="container">
         <h1>Log in 💕</h1>
-        <form method="post" action="/login/">
-            <label>Email:</label>
-            <input type="email" name="email" required>
-            <label>Password:</label>
-            <input type="password" name="password" required>
+        <form method="post" action="/login">
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
             <button type="submit">Log in</button>
         </form>
         <p>No account? <a href="/register_page">Register</a></p>

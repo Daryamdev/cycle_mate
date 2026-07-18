@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, Request, Depends, Form, Response, Cookie
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -10,21 +11,20 @@ import models, schemas, crud
 from database import engine, get_db
 from auth import get_password_hash, verify_password, create_access_token
 
-# Константы — ДОЛЖНЫ БЫТЬ ОДИНАКОВЫМИ ВЕЗДЕ
+# Dynamic paths setup
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 SECRET_KEY = "secretkey"
 ALGORITHM = "HS256"
 
-print("!!!!!!!!!!!!!!!!!!! СЕРВЕР ЖИВОЙ, БАРОНЕССА !!!!!!!!!!!!!!!!!!!")
-
-# Создаем таблицы при запуске
+print("Starting the application...")
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
-app.mount("/static", StaticFiles(directory="static"), name="static")
-templates = Jinja2Templates(directory="templates")
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
+templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
-# --- НАВИГАЦИЯ ---
-
+# Navigation routes
 @app.get("/login_page", response_class=HTMLResponse)
 async def login_page(request: Request):
     return templates.TemplateResponse("login.html", {"request": request})
@@ -33,8 +33,7 @@ async def login_page(request: Request):
 async def register_page(request: Request):
     return templates.TemplateResponse("register.html", {"request": request})
 
-# --- ЛОГИКА АВТОРИЗАЦИИ ---
-
+# Authorization routes
 @app.post("/register/")
 def register_user(email: str = Form(...), password: str = Form(...), db: Session = Depends(get_db)):
     user = db.query(models.User).filter(models.User.email == email).first()
@@ -55,18 +54,17 @@ def login(response: Response, email: str = Form(...), password: str = Form(...),
     
     access_token = create_access_token(data={"sub": user.email}, expires_delta=timedelta(minutes=60))
     res = RedirectResponse(url="/", status_code=303)
-    res.set_cookie(key="access_token", value=f"Bearer {access_token}", httponly=True)
+    # Store clean token without any 'Bearer' space garbage
+    res.set_cookie(key="access_token", value=access_token, httponly=True)
     return res
-
 
 @app.get("/logout")
 async def logout():
     res = RedirectResponse(url="/login_page", status_code=303)
-    # Стираем пропуск из памяти браузера
     res.delete_cookie("access_token")
     return res
 
-
+# Main dashboard route
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request, db: Session = Depends(get_db)):
     token = request.cookies.get("access_token")
@@ -74,20 +72,23 @@ async def index(request: Request, db: Session = Depends(get_db)):
         return RedirectResponse(url="/login_page", status_code=303)
 
     try:
-        
         token_clean = token.replace("Bearer ", "")
         payload = jwt.decode(token_clean, SECRET_KEY, algorithms=[ALGORITHM])
         user_email = payload.get("sub")
-        user = db.query(models.User).filter(models.User.email == user_email).first()
-        
-        
-        if user is None:
-            res = RedirectResponse(url="/register_page", status_code=303)
-            res.delete_cookie("access_token")
-            return res
-            
-    except Exception:
-        return RedirectResponse(url="/login_page", status_code=303)
+    except Exception as e:
+        print(f"🚨 Token decode error: {e}")
+        res = RedirectResponse(url="/login_page", status_code=303)
+        res.delete_cookie("access_token")
+        return res
+
+    user = db.query(models.User).filter(models.User.email == user_email).first()
+    
+    # Force kick ghost users from deleted database
+    if user is None:
+        print("⚠️ Ghost user detected! Clearing fake cookies and redirecting to register.")
+        res = RedirectResponse(url="/register_page", status_code=303)
+        res.delete_cookie("access_token")
+        return res
 
     last_date = request.query_params.get("last_date", "")
     cycle_length_str = request.query_params.get("cycle_length", "28")
@@ -110,8 +111,8 @@ async def index(request: Request, db: Session = Depends(get_db)):
                 "last_period": last_date_obj.strftime("%Y-%m-%d"),
                 "cycle_length": cycle_length
             }
-        except:
-            pass
+        except Exception as e:
+            print(f"🚨 Calculation parse error: {e}")
 
     all_cycles = db.query(models.Cycle).filter(models.Cycle.owner_id == user.id).all()
 
@@ -120,7 +121,6 @@ async def index(request: Request, db: Session = Depends(get_db)):
         "result": result,
         "all_cycles": all_cycles,
     })
-
 
 @app.post("/add_cycle/")
 def add_cycle(request: Request, last_date_str: str = Form(...), cycle_length: int = Form(...), db: Session = Depends(get_db)):
@@ -142,7 +142,9 @@ def add_cycle(request: Request, last_date_str: str = Form(...), cycle_length: in
             )
             db.add(new_cycle)
             db.commit()
-    except Exception:
-        return RedirectResponse(url="/login_page", status_code=303)
-
-    return RedirectResponse(url=f"/?last_date={last_date_str}&cycle_length={cycle_length}", status_code=303)
+            # Redirect back to index with params to trigger dynamic math visualization
+            return RedirectResponse(url=f"/?last_date={last_date_str}&cycle_length={cycle_length}", status_code=303)
+    except Exception as e:
+        print(f"🚨 Add cycle crash: {e}")
+        
+    return RedirectResponse(url="/login_page", status_code=303)

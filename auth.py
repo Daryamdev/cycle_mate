@@ -2,7 +2,7 @@ from passlib.context import CryptContext
 from datetime import datetime, timedelta
 from jose import jwt
 
-# Мы ушли от bcrypt к sha256, у него НЕТ лимита в 72 байта
+# Password hashing and JWT token generation for authentication
 pwd_context = CryptContext(schemes=["sha256_crypt"], deprecated="auto")
 SECRET_KEY = "secretkey"
 ALGORITHM = "HS256"
