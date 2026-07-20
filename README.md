@@ -35,12 +35,12 @@ git clone [https://github.com/Daryamdev/cycle_mate.git](https://github.com/Darya
 cd cycle_mate
 ```
 2. Setup and Run
-
 ```bash
-# Create an enviroment(root folder)
+#Create an enviroment(root folder)
 python -m venv venv 
-
-# Activate 
+```
+3. Activate
+```bash
 # On Windows
 venv\Scripts\activate 
 # On Linux/MacOS:
@@ -55,3 +55,4 @@ uvicorn main:app --reload
 #Access the Application:
 (http://127.0.0.1:8000/)
 ```
+
