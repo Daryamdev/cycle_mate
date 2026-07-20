@@ -51,4 +51,7 @@ pip install -r requirements.txt
 
 #Start the Server
 uvicorn main:app --reload 
+
+#Access the Application:
+(http://127.0.0.1:8000/)
 ```

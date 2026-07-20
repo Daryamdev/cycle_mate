@@ -27,11 +27,11 @@ templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 # Navigation routes
 @app.get("/login_page", response_class=HTMLResponse)
 async def login_page(request: Request):
-    return templates.TemplateResponse("login.html", {"request": request})
+    return templates.TemplateResponse(request, "login.html")
 
 @app.get("/register_page", response_class=HTMLResponse)
 async def register_page(request: Request):
-    return templates.TemplateResponse("register.html", {"request": request})
+    return templates.TemplateResponse(request, "register.html")
 
 # Authorization routes
 @app.post("/register/")
@@ -76,7 +76,7 @@ async def index(request: Request, db: Session = Depends(get_db)):
         payload = jwt.decode(token_clean, SECRET_KEY, algorithms=[ALGORITHM])
         user_email = payload.get("sub")
     except Exception as e:
-        print(f"🚨 Token decode error: {e}")
+        print(f" Token decode error: {e}")
         res = RedirectResponse(url="/login_page", status_code=303)
         res.delete_cookie("access_token")
         return res
@@ -85,7 +85,7 @@ async def index(request: Request, db: Session = Depends(get_db)):
     
     # Force kick ghost users from deleted database
     if user is None:
-        print("⚠️ Ghost user detected! Clearing fake cookies and redirecting to register.")
+        print("Ghost user detected! Clearing fake cookies and redirecting to register.")
         res = RedirectResponse(url="/register_page", status_code=303)
         res.delete_cookie("access_token")
         return res
@@ -112,12 +112,11 @@ async def index(request: Request, db: Session = Depends(get_db)):
                 "cycle_length": cycle_length
             }
         except Exception as e:
-            print(f"🚨 Calculation parse error: {e}")
+            print(f" Calculation parse error: {e}")
 
     all_cycles = db.query(models.Cycle).filter(models.Cycle.owner_id == user.id).all()
 
-    return templates.TemplateResponse("text.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "text.html", {
         "result": result,
         "all_cycles": all_cycles,
     })
@@ -145,6 +144,6 @@ def add_cycle(request: Request, last_date_str: str = Form(...), cycle_length: in
             # Redirect back to index with params to trigger dynamic math visualization
             return RedirectResponse(url=f"/?last_date={last_date_str}&cycle_length={cycle_length}", status_code=303)
     except Exception as e:
-        print(f"🚨 Add cycle crash: {e}")
+        print(f" Add cycle crash: {e}")
         
     return RedirectResponse(url="/login_page", status_code=303)
